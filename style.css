@@ -11,6 +11,7 @@
 .home {
   --shell: #17a2b6;
   --hinge: #0f8294;
+  --on: var(--ink);
   --w: min(100vw - 20px, clamp(560px, (100vh - 118px) / 1.2, 820px));
 }
 
@@ -238,6 +239,10 @@ a {
   background-position: 0 -28px;
 }
 
+:lang(en) .card.store i {
+  background-image: url(img/store-games-bottom-en.png);
+}
+
 .card.yota i {
   background-image: url(img/yota-top.png);
   background-position: -30px -20px;
@@ -267,6 +272,10 @@ a {
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+.card span {
+  white-space: nowrap;
 }
 
 .card strong {
@@ -321,6 +330,28 @@ a {
   outline-color: var(--on);
 }
 
+.bar .lang {
+  position: relative;
+  min-height: 0;
+  padding: 2px 11px;
+  border: 2px solid;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.bar .lang::before {
+  content: "";
+  position: absolute;
+  inset: -10px -8px;
+}
+
+.bar .lang:hover {
+  background: var(--on);
+  color: var(--shell);
+}
+
 .files {
   min-height: calc(var(--w) * .56);
   display: grid;
@@ -333,6 +364,7 @@ a {
   align-items: center;
   gap: 0 28px;
   padding: 24px 30px 24px 18px;
+  scroll-margin-top: 100px;
 }
 
 html:not(.js) .file:not(:first-child):not(:target) {
@@ -600,6 +632,29 @@ html:not(.js) .files:has(.file:target) .file:first-child:not(:target) {
   }
 }
 
+@media (min-width: 1080px) {
+  .home .bar {
+    padding: 0;
+  }
+
+  .bar .lang {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+  }
+}
+
+@media (max-width: 1079px) {
+  .home .bar {
+    justify-content: flex-end;
+    padding-bottom: 0;
+  }
+
+  .home .console {
+    padding-top: 12px;
+  }
+}
+
 @media (max-width: 600px) {
   .screen {
     border-width: 8px;
@@ -612,7 +667,7 @@ html:not(.js) .files:has(.file:target) .file:first-child:not(:target) {
   }
 
   .home .console {
-    padding: 10px 0 20px;
+    padding: 8px 0 20px;
   }
 
   .home .lower {
@@ -678,7 +733,18 @@ html:not(.js) .files:has(.file:target) .file:first-child:not(:target) {
   }
 
   .bar {
+    gap: 8px;
     padding: 4px 8px;
+    font-size: clamp(12.5px, 3.9vw, 15px);
+  }
+
+  .home .bar {
+    padding-top: 8px;
+  }
+
+  .bar .lang {
+    padding-inline: 9px;
+    font-size: clamp(12.5px, 3.6vw, 14px);
   }
 
   .file {

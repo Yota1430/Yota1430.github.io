@@ -6,8 +6,32 @@
   const NOTE_MS = 2 * 1000;
   const TIMEOUT_MS = 8 * 1000;
   const CACHE_MS = 10 * 60 * 1000;
-  const JAPAN_MS = 9 * 60 * 60 * 1000;
   const FILE_TYPES = /\.(3gx|cia|3dsx|firm)$/i;
+  const TEXTS = {
+    ja: {
+      copied: "コピーしました",
+      notCopied: "コピーできません",
+      qr: (name) => `${name} の QR コード`,
+      scanWithFbi: "FBI の Remote Install → Scan QR Code で読み取ると、3DS に入ります",
+      scanWithPhone: "スマホで読み取ると、ダウンロードできます",
+      comma: "、",
+      open: "（",
+      close: "）",
+    },
+    en: {
+      copied: "Copied",
+      notCopied: "Couldn't copy",
+      qr: (name) => `QR code for ${name}`,
+      scanWithFbi: "Scan with FBI on your 3DS to install it (Remote Install → Scan QR Code)",
+      scanWithPhone: "Scan with your phone to download",
+      comma: ", ",
+      open: " (",
+      close: ")",
+    },
+  };
+
+  const lang = document.documentElement.lang;
+  const texts = TEXTS[lang];
 
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const isText = (value) => typeof value === "string" && value !== "";
@@ -64,10 +88,10 @@
   async function copy(button) {
     const file = button.closest(".file");
     if (await copyText(button.dataset.copy || file.querySelector(".btn.main").href)) {
-      showNote(button, "コピーしました");
+      showNote(button, texts.copied);
       return;
     }
-    showNote(button, "コピーできません");
+    showNote(button, texts.notCopied);
     const url = file && file.querySelector(".url");
     if (url) getSelection().selectAllChildren(url);
   }
@@ -200,8 +224,13 @@
   }
 
   function dateText(date) {
-    const day = new Date(Date.parse(date) + JAPAN_MS);
-    return `（${day.getUTCFullYear()}年${day.getUTCMonth() + 1}月${day.getUTCDate()}日）`;
+    const day = new Date(date).toLocaleDateString(lang, {
+      timeZone: "Asia/Tokyo",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+    return texts.open + day + texts.close;
   }
 
   function sizeText(bytes) {
@@ -224,14 +253,14 @@
     file.id = freeId(name);
     file.dataset.file = name;
     part("h2").textContent = name;
-    part(".name").textContent = `${name}（`;
-    part(".name").append(info, "）");
+    part(".name").textContent = name + texts.open;
+    part(".name").append(info, texts.close);
     part(".btn.main").href = url;
     part(".url").textContent = url;
-    part(".qr").alt = `${name} の QR コード`;
+    part(".qr").alt = texts.qr(name);
     part("figcaption").textContent = /\.cia$/i.test(name)
-      ? "FBI の Remote Install → Scan QR Code で読み取ると、3DS に入ります"
-      : "スマホで読み取ると、ダウンロードできます";
+      ? texts.scanWithFbi
+      : texts.scanWithPhone;
     upper.append(file);
 
     const link = document.createElement("a");
@@ -271,7 +300,7 @@
     });
     released.forEach((file) => {
       const size = sizeText(sizes.get(file.dataset.file));
-      file.querySelector("[data-info]").textContent = `${version}、${size}`;
+      file.querySelector("[data-info]").textContent = version + texts.comma + size;
     });
     selectFromHash();
   }
