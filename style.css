@@ -244,7 +244,7 @@ a {
 }
 
 .card.yota i {
-  background-image: url(img/yota-top.png);
+  background-image: url(img/yota-busters-top.png);
   background-position: -30px -20px;
 }
 
@@ -601,6 +601,10 @@ html:not(.js) .files:has(.file:target) .file:first-child:not(:target) {
 
 .shot img[width="320"] {
   width: min(80%, 320px);
+}
+
+html:not(.js) .shot img[data-for]:not([data-for~="busters"]) {
+  display: none;
 }
 
 .sheet .links {
