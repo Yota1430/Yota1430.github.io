@@ -253,6 +253,10 @@ a {
   background-position: 0 -4px;
 }
 
+:lang(en) .card.luma i {
+  background-image: url(img/luma-bottom-en.png);
+}
+
 .card.yw2 i {
   background-image: url(img/yw2-top.png);
   background-position: -30px -20px;
