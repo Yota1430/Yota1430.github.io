@@ -134,7 +134,7 @@
 
   function showQr(file) {
     const image = file.querySelector(".qr");
-    if (image.hasAttribute("src")) return;
+    if (!image || image.hasAttribute("src")) return;
     const source = attempt(() => qrImage(file.querySelector(".btn.main").href));
     if (source) image.src = source;
     else image.closest("figure").hidden = true;
@@ -271,6 +271,19 @@
     nav.querySelector("ul").append(item);
   }
 
+  function nameByVersion(file, version, names) {
+    const { prefix } = file.dataset;
+    const name = names.find((each) => each.startsWith(prefix) && /\.zip$/i.test(each));
+    if (!name) return;
+    const url = `https://github.com/${repo}/releases/download/${version}/${name}`;
+    const info = file.querySelector("[data-info]");
+    file.dataset.file = name;
+    file.querySelector(".name").textContent = name + texts.open;
+    file.querySelector(".name").append(info, texts.close);
+    file.querySelector(".btn.main").href = url;
+    file.querySelector(".url").textContent = url;
+  }
+
   function removeFile(file) {
     all(".pick a")
       .filter((link) => link.hash === `#${file.id}`)
@@ -280,6 +293,7 @@
 
   function showRelease({ version, date, files }) {
     const sizes = new Map(files.map(({ name, size }) => [name, size]));
+    all(".file[data-prefix]").forEach((file) => nameByVersion(file, version, [...sizes.keys()]));
     const listed = all(".file").map((file) => file.dataset.file);
     files
       .filter(({ name }) => FILE_TYPES.test(name) && !listed.includes(name))
