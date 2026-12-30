@@ -273,7 +273,8 @@
 
   function nameByVersion(file, version, names) {
     const { prefix } = file.dataset;
-    const name = names.find((each) => each.startsWith(prefix) && /\.zip$/i.test(each));
+    const type = file.dataset.file.slice(file.dataset.file.lastIndexOf("."));
+    const name = names.find((each) => each.startsWith(prefix) && each.endsWith(type));
     if (!name) return;
     const url = `https://github.com/${repo}/releases/download/${version}/${name}`;
     const info = file.querySelector("[data-info]");

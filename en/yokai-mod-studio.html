@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="../lang.js?v=85d50e4b"></script>
 <title>Yokai Mod Studio | Yota1430</title>
-<meta name="description" content="A free Windows app for making mods of the Japanese Yo-kai Watch games on 3DS. Change Yo-kai, moves, bosses, missions, maps and music.">
+<meta name="description" content="A free app for Windows and Android for making mods of the Japanese Yo-kai Watch games on 3DS. Change Yo-kai, moves, bosses, missions, maps and music.">
 <meta name="theme-color" content="#7a55c2">
 <link rel="canonical" href="https://yota1430.github.io/en/yokai-mod-studio.html">
 <link rel="alternate" hreflang="ja" href="https://yota1430.github.io/yokai-mod-studio.html">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yota1430">
 <meta property="og:title" content="Yokai Mod Studio">
-<meta property="og:description" content="A free Windows app for making Yo-kai Watch mods">
+<meta property="og:description" content="A free app for making Yo-kai Watch mods (Windows and Android)">
 <meta property="og:url" content="https://yota1430.github.io/en/yokai-mod-studio.html">
 <meta property="og:image" content="https://yota1430.github.io/img/og-mod-en.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../style.css?v=b6d3a8f8">
 <noscript><style>.btns button{display:none}</style></noscript>
 <script src="../qr.js?v=517004cd" defer></script>
-<script src="../site.js?v=fde82533" defer></script>
+<script src="../site.js?v=3c8ae4b6" defer></script>
 </head>
 <body>
 <header class="bar"><a href="index.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M11 2 4 9l7 7"/></svg>Yota1430</a><span>Yokai Mod Studio</span><a class="lang" href="../yokai-mod-studio.html" hreflang="ja" lang="ja">日本語</a></header>
@@ -46,18 +46,31 @@
 </div>
 </section>
 
+<section class="file" id="android" data-file="YokaiModStudio.apk" data-prefix="YokaiModStudio-">
+<figure class="look">
+<img src="../img/mod-phone.webp" width="1200" height="800" alt="Phone screens: the body color of Jibanyan changed, and a town in 3D">
+</figure>
+<div class="get">
+<h2>For phones with<br>Android 10 or later</h2>
+<p class="name">YokaiModStudio.apk (<span data-info>latest version</span>)</p>
+<p class="btns"><a class="btn main" href="https://github.com/Yota1430/YokaiModStudio/releases/latest">Download</a><button class="btn" type="button" data-copy>Copy URL</button></p>
+<p class="url">https://github.com/<wbr>Yota1430/<wbr>YokaiModStudio/<wbr>releases/<wbr>latest</p>
+</div>
+</section>
+
 </div>
 <div class="hinge"></div>
 <div class="screen lower">
-<nav class="pick" aria-labelledby="pick" hidden>
+<nav class="pick" aria-labelledby="pick">
 <h2 id="pick">Choose a file</h2>
 <ul>
 <li><a href="#windows">Windows</a></li>
+<li><a href="#android">Android</a></li>
 </ul>
 </nav>
 <article class="sheet">
 <h1>Yokai Mod Studio</h1>
-<p>A free Windows app for making mods of the Yo-kai Watch games on 3DS. Pick Yo-kai, moves, bosses, missions, maps, music and more on screen and change them. The app is in Japanese.</p>
+<p>A free app for making mods of the Yo-kai Watch games on 3DS. It runs on Windows PCs and Android phones. Pick Yo-kai, moves, bosses, missions, maps, music and more on screen and change them. The app is in Japanese.</p>
 <p class="ver"><span data-version>Latest version</span><span data-date></span></p>
 
 <h2>Supported games</h2>
@@ -71,21 +84,26 @@
 
 <h2>What you need</h2>
 <ul>
-<li>A PC with Windows 10 / 11</li>
+<li data-for="windows">A PC with Windows 10 / 11</li>
+<li data-for="android">A phone with Android 10 or later (64 bit)</li>
 <li>A modded 3DS (Luma3DS and GodMode9)</li>
 <li>The game and its update data (.cia), dumped from your own 3DS. The app explains how to dump them</li>
 </ul>
 
 <h2>How to use</h2>
 <ol>
-<li>Extract everything in the downloaded zip</li>
-<li>Open YokaiModStudio.exe. If “Windows protected your PC” appears, choose More info → Run anyway</li>
+<li data-for="windows">Extract everything in the downloaded zip</li>
+<li data-for="windows">Open YokaiModStudio.exe. If “Windows protected your PC” appears, choose More info → Run anyway</li>
+<li data-for="android">Open the downloaded apk on your phone and install it. If asked about apps from unknown sources, allow it</li>
+<li data-for="android">Copy the game and its update data (.cia) to your phone</li>
 <li>Choose the game and its update data</li>
 <li>Pick what you want to change and change it. Your work is saved automatically</li>
-<li>Press the red export button at the top right, and copy the luma folder it makes to the root of the SD card</li>
+<li data-for="windows">Press the red export button at the top right, and copy the luma folder it makes to the root of the SD card</li>
+<li data-for="android">Press the red export button at the bottom right, and copy the luma folder it makes in Downloads to the root of the 3DS SD card</li>
 <li>Turn on the 3DS while holding SELECT, and turn on Enable game patching</li>
 </ol>
-<p>The app tells you about new versions when it starts, and can update itself.</p>
+<p data-for="windows">The app tells you about new versions when it starts, and can update itself.</p>
+<p data-for="android">The app tells you about new versions when it starts. Install the new apk to update and keep your work.</p>
 
 <h2>Features</h2>
 <dl>
@@ -107,6 +125,7 @@
 <h2>Before you use it</h2>
 <ul>
 <li>Some features have not been tested on a real 3DS or in the games yet. Back up your save data first</li>
+<li data-for="android">The Android version has not been tested on every phone</li>
 <li>Use it at your own risk</li>
 <li>Do not play online or with others while a mod is installed</li>
 <li>Do not sell the app or your mods, and do not make mods for people for money</li>

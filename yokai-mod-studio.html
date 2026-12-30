@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="lang.js?v=85d50e4b"></script>
 <title>妖怪Mod工房 | Yota1430</title>
-<meta name="description" content="3DS の妖怪ウォッチシリーズの Mod を作れる、無料の Windows アプリです。妖怪・技・ボス・ミッション・マップ・曲などを変えられます。最新版のダウンロードはこちら。">
+<meta name="description" content="3DS の妖怪ウォッチシリーズの Mod を作れる、無料のアプリです。Windows と Android で使えます。妖怪・技・ボス・ミッション・マップ・曲などを変えられます。最新版のダウンロードはこちら。">
 <meta name="theme-color" content="#7a55c2">
 <link rel="canonical" href="https://yota1430.github.io/yokai-mod-studio.html">
 <link rel="alternate" hreflang="ja" href="https://yota1430.github.io/yokai-mod-studio.html">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yota1430">
 <meta property="og:title" content="妖怪Mod工房">
-<meta property="og:description" content="妖怪ウォッチシリーズの Mod を作れる Windows アプリ">
+<meta property="og:description" content="妖怪ウォッチシリーズの Mod を作れるアプリ（Windows・Android）">
 <meta property="og:url" content="https://yota1430.github.io/yokai-mod-studio.html">
 <meta property="og:image" content="https://yota1430.github.io/img/og-mod.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="style.css?v=b6d3a8f8">
 <noscript><style>.btns button{display:none}</style></noscript>
 <script src="qr.js?v=517004cd" defer></script>
-<script src="site.js?v=fde82533" defer></script>
+<script src="site.js?v=3c8ae4b6" defer></script>
 </head>
 <body>
 <header class="bar"><a href="index.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M11 2 4 9l7 7"/></svg>Yota1430</a><span>妖怪Mod工房</span><a class="lang" href="en/yokai-mod-studio.html" hreflang="en" lang="en">English</a></header>
@@ -46,18 +46,31 @@
 </div>
 </section>
 
+<section class="file" id="android" data-file="YokaiModStudio.apk" data-prefix="YokaiModStudio-">
+<figure class="look">
+<img src="img/mod-phone.webp" width="1200" height="800" alt="スマホの画面。ジバニャンの体の色を変えたところと、さくら住宅街を 3D で見ているところ">
+</figure>
+<div class="get">
+<h2>Android 10 以上の<br>スマホで使う</h2>
+<p class="name">YokaiModStudio.apk（<span data-info>最新版</span>）</p>
+<p class="btns"><a class="btn main" href="https://github.com/Yota1430/YokaiModStudio/releases/latest">ダウンロード</a><button class="btn" type="button" data-copy>URL をコピー</button></p>
+<p class="url">https://github.com/<wbr>Yota1430/<wbr>YokaiModStudio/<wbr>releases/<wbr>latest</p>
+</div>
+</section>
+
 </div>
 <div class="hinge"></div>
 <div class="screen lower">
-<nav class="pick" aria-labelledby="pick" hidden>
+<nav class="pick" aria-labelledby="pick">
 <h2 id="pick">ファイルを選んでください</h2>
 <ul>
 <li><a href="#windows">Windows</a></li>
+<li><a href="#android">Android</a></li>
 </ul>
 </nav>
 <article class="sheet">
 <h1>妖怪Mod工房</h1>
-<p>3DS の妖怪ウォッチシリーズの Mod を作れる、無料の Windows アプリです。妖怪・技・ボス・ミッション・マップ・曲などを、画面で選びながら変えられます。</p>
+<p>3DS の妖怪ウォッチシリーズの Mod を作れる、無料のアプリです。Windows のパソコンと、Android のスマホで使えます。妖怪・技・ボス・ミッション・マップ・曲などを、画面で選びながら変えられます。</p>
 <p class="ver"><span data-version>最新版</span><span data-date></span></p>
 
 <h2>対応しているゲーム</h2>
@@ -71,21 +84,26 @@
 
 <h2>使うもの</h2>
 <ul>
-<li>Windows 10 / 11 のパソコン</li>
+<li data-for="windows">Windows 10 / 11 のパソコン</li>
+<li data-for="android">Android 10 以上のスマホ（64 ビット）</li>
 <li>改造ずみの 3DS（Luma3DS と GodMode9）</li>
 <li>自分の 3DS から取り出した、ゲームの本体と更新データ（.cia）。取り出し方は、アプリの中にあります</li>
 </ul>
 
 <h2>使い方</h2>
 <ol>
-<li>ダウンロードした zip を、全部展開する</li>
-<li>YokaiModStudio.exe を開く。「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押す</li>
+<li data-for="windows">ダウンロードした zip を、全部展開する</li>
+<li data-for="windows">YokaiModStudio.exe を開く。「Windows によって PC が保護されました」と出たら、「詳細情報」→「実行」を押す</li>
+<li data-for="android">スマホでダウンロードした apk を開いて、インストールする。「提供元不明のアプリ」の確認が出たら、許可する</li>
+<li data-for="android">ゲームの本体と更新データ（.cia）を、スマホに入れておく</li>
 <li>ゲームの本体と更新データを選ぶ</li>
 <li>変えたいものを選んで、変える。作業は自動で保存されます</li>
-<li>「Mod を書き出す」を押し、できた luma フォルダを SD カードのいちばん上に置く</li>
+<li data-for="windows">「Mod を書き出す」を押し、できた luma フォルダを SD カードのいちばん上に置く</li>
+<li data-for="android">「Mod を書き出す」を押し、「ダウンロード」の「妖怪Mod工房」にできた luma フォルダを、3DS の SD カードのいちばん上に置く</li>
 <li>SELECT を押しながら 3DS の電源を入れ、Enable game patching をオンにする</li>
 </ol>
-<p>新しい版が出ると、起動したときに知らせます。アプリの中で更新できます。</p>
+<p data-for="windows">新しい版が出ると、起動したときに知らせます。アプリの中で更新できます。</p>
+<p data-for="android">新しい版が出ると、起動したときに知らせます。新しい apk を入れると、作業を残したまま更新できます。</p>
 
 <h2>できること</h2>
 <dl>
@@ -107,6 +125,7 @@
 <h2>使う前の注意</h2>
 <ul>
 <li>3DS 実機やゲームの中で、まだ確かめていない機能があります。先にセーブデータのバックアップを取ってください</li>
+<li data-for="android">Android 版は、すべてのスマホでは確かめていません</li>
 <li>自己責任でお願いします</li>
 <li>Mod を入れたまま、通信で遊ばないでください</li>
 <li>アプリや、作った Mod を売らないでください。お金をもらって改造を代わりにすることもやめてください</li>
